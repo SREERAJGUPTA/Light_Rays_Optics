@@ -1,0 +1,25 @@
+{
+  "passed": 18,
+  "checks": [
+    "3D application loads under a GitHub Pages repository subpath",
+    "No remote runtime assets are requested",
+    "The 3D object and screen can be dragged along the rail",
+    "Grade 12 signed values and reciprocal plot work",
+    "Number inputs, autofocus, and shared 2D/3D state work",
+    "The SVG object can be dragged along the bench",
+    "Focal singularity and aperture clipping are handled",
+    "Plane pivot obeys equal reflection angles and twice-angle rotation",
+    "Teacher concealment also hides calculated labels in other modes",
+    "All six guided experiments can be completed",
+    "Notebook notes are safely displayed and CSV downloads",
+    "Share links contain the setup without notes or notebook data",
+    "Reload restores the apparatus, notebook, and inquiry progress",
+    "Dialogs and learning tabs support keyboard operation",
+    "Cached application reloads offline, including local Three.js",
+    "Mobile layout fits 390 px and honors reduced motion",
+    "WebGL failure automatically opens the working 2D laboratory",
+    "No browser errors occurred during the primary application run"
+  ],
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1115">
+  <meta name="description" content="An interactive reflection and mirror laboratory. Explore plane, concave, and convex mirrors with a 3D optical bench, precise ray diagrams, and guided experiments.">
+  <title>Reflection & Mirror Studio · The Light Atelier</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/"}}</script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#bench-title">Skip to the optical bench</a>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4M12 17h.01"/></symbol>
+    <symbol id="i-record" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 3v18M11 8h5M11 12h5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M10 14 14 10M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 8l1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 -1) scale(.9)"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="The Light Atelier home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="m4 9 15 11L4 31M19 20h17M25 5c-9 9-9 21 0 30"/></svg>
+      <span>The Light Atelier<span class="brand-subtitle">A SAKURA ATELIER LAB</span></span>
+    </a>
+    <div class="header-actions">
+      <span class="subject-tag">Physics, made visible.</span>
+      <button class="button button-quiet" id="help-button"><svg class="icon"><use href="#i-help"/></svg><span>How to use</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">RAY OPTICS <span>/</span> INTERACTIVE LABORATORY</p>
+        <h1 id="page-title">Reflection &amp; Mirror <em>Studio.</em></h1>
+        <p class="intro-copy">Move an object. Follow the light. See where the image comes to life.</p>
+      </div>
+      <fieldset class="grade-selector"><legend>Your learning level</legend>
+        <div class="segmented"><button type="button" data-grade="foundation" aria-pressed="true">Grade 10</button><button type="button" data-grade="advanced" aria-pressed="false">Grade 12</button></div>
+        <p id="grade-caption">Foundation · Visual intuition</p>
+      </fieldset>
+    </section>
+
+    <div class="lab-navigation">
+      <div class="mode-tabs" role="tablist" aria-label="Learning mode">
+        <button role="tab" id="tab-explore" data-mode="explore" aria-selected="true" aria-controls="panel-explore" tabindex="0">Explore</button>
+        <button role="tab" id="tab-explain" data-mode="explain" aria-selected="false" aria-controls="panel-explain" tabindex="-1">Explain</button>
+        <button role="tab" id="tab-investigate" data-mode="investigate" aria-selected="false" aria-controls="panel-investigate" tabindex="-1">Investigate</button>
+        <button role="tab" id="tab-teacher" data-mode="teacher" aria-selected="false" aria-controls="panel-teacher" tabindex="-1">Teacher</button>
+      </div>
+      <div class="navigation-actions"><button class="button button-quiet" id="share-button"><svg class="icon"><use href="#i-share"/></svg>Share setup</button><button class="button button-quiet" id="reset-button"><svg class="icon"><use href="#i-reset"/></svg>Reset</button></div>
+    </div>
+
+    <div class="lab-layout">
+      <section class="bench-column" aria-labelledby="bench-title">
+        <div class="stage-card">
+          <div class="stage-toolbar"><div><span class="small-label" id="bench-title" tabindex="-1">THE OPTICAL BENCH</span><span class="mirror-indicator" id="mirror-indicator">Concave mirror</span></div>
+            <div class="view-switch segmented" role="group" aria-label="Bench view"><button data-view="3d" aria-pressed="true">3D bench</button><button data-view="2d" aria-pressed="false">2D rays</button></div>
+          </div>
+          <div class="viewport" id="viewport" aria-label="Interactive optical bench">
+            <div id="three-container" class="three-container" role="img" aria-label="Three-dimensional optical bench. Use the labeled controls below for precise adjustments."></div>
+            <svg id="ray-diagram" class="ray-diagram" role="img" aria-labelledby="diagram-title diagram-description" hidden><title id="diagram-title">Precision mirror ray diagram</title><desc id="diagram-description">Object, mirror, image, and principal rays. Solid lines are actual light; dashed lines are virtual extensions.</desc></svg>
+            <div class="loading-indicator" id="loading-indicator"><span class="loading-orbit" aria-hidden="true"></span>Setting up your optical bench…</div>
+            <div class="stage-badge" id="image-badge">Real · Inverted · Diminished</div>
+            <div class="plane-readout" id="plane-readout" hidden><span>ANGLE OF INCIDENCE <b id="incidence-value">0°</b></span><span>ANGLE OF REFLECTION <b id="reflection-value">0°</b></span><span>REFLECTED RAY TURNS <b id="rotation-value">0°</b></span></div>
+            <div class="viewport-tools"><button class="button button-glass" id="camera-reset" title="Fit the apparatus in the current view"><svg class="icon"><use href="#i-focus"/></svg>Fit view</button><button class="button button-glass" id="animate-button" aria-pressed="true"><span class="flow-icon" aria-hidden="true">∿</span>Light flow</button></div>
+          </div>
+          <div class="stage-footer"><div class="ray-legend"><span><i class="legend-line incident"></i>Incident light</span><span><i class="legend-line reflected"></i>Reflected light</span><span><i class="legend-line virtual"></i>Virtual extension</span></div><p id="stage-hint">Drag the object or screen · Drag empty space to orbit</p></div>
+        </div>
+
+        <div class="result-strip" id="result-strip" aria-label="Calculated image properties">
+          <div><span class="result-label" id="result-distance-label">IMAGE DISTANCE</span><strong id="result-distance">15 <small>cm</small></strong><span class="result-detail" id="result-location">in front of mirror</span></div>
+          <div><span class="result-label">MAGNIFICATION</span><strong id="result-magnification">0.50<small>×</small></strong><span class="result-detail" id="result-size">diminished</span></div>
+          <div><span class="result-label">IMAGE NATURE</span><strong class="result-nature" id="result-nature">Real image</strong><span class="result-detail" id="result-orientation">inverted · can be projected</span></div>
+        </div>
+        <p class="accessible-summary" id="experiment-summary" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="model-note" id="model-note">Curved mirrors use a paraxial model. Mirror curvature is schematic. All lengths are in cm.</p>
+      </section>
+
+      <aside class="controls-card" aria-labelledby="controls-title">
+        <div class="controls-heading"><h2 id="controls-title">Make it your experiment</h2><span class="small-label">LIVE CONTROLS</span></div>
+        <fieldset class="mirror-selector"><legend>Choose a mirror</legend><div class="mirror-buttons">
+          <button data-mirror="concave" aria-pressed="true"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M21 3c-12 5-12 17 0 22M10 7h10M7 14h11M10 21h10"/></svg>Concave</button>
+          <button data-mirror="convex" aria-pressed="false"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M15 3c12 5 12 17 0 22M4 7h12M4 14h15M4 21h12"/></svg>Convex</button>
+          <button data-mirror="plane" aria-pressed="false"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M21 3v22M5 7h16M5 14h16M5 21h16"/></svg>Plane</button>
+        </div></fieldset>
+        <label class="select-label" for="preset-select">Try a classic setup</label>
+        <select id="preset-select"><option value="">Choose a setup…</option><option value="beyond">Concave · Beyond C</option><option value="centre">Concave · At C</option><option value="between">Concave · Between C and F</option><option value="inside">Concave · Inside F</option><option value="focus">Concave · At F</option><option value="convex">Convex · Virtual image</option><option value="plane">Plane · Equal distances</option><option value="rotation">Plane · Pivot the mirror</option></select>
+        <div class="control-group">
+          <label for="object-distance">Object distance <output for="object-distance" id="object-output">30 cm</output></label>
+          <div class="range-row"><input type="range" id="object-distance" min="2" max="80" step="0.5" value="30"><input type="number" id="object-number" min="2" max="80" step="0.5" value="30" aria-label="Object distance magnitude, in centimetres"></div>
+          <div class="range-captions"><span>Near the mirror</span><span>Far away</span></div>
+        </div>
+        <div class="control-group" id="focal-control">
+          <label for="focal-length">Focal length <output for="focal-length" id="focal-output">10 cm</output></label>
+          <div class="range-row"><input type="range" id="focal-length" min="5" max="20" step="0.5" value="10"><input type="number" id="focal-number" min="5" max="20" step="0.5" value="10" aria-label="Focal length magnitude, in centimetres"></div>
+        </div>
+        <div class="control-group" id="tilt-control" hidden>
+          <label for="mirror-tilt">Mirror rotation <output for="mirror-tilt" id="tilt-output">0°</output></label>
+          <div class="range-row"><input type="range" id="mirror-tilt" min="-20" max="20" step="1" value="0"><input type="number" id="tilt-number" min="-20" max="20" step="1" value="0" aria-label="Plane mirror rotation, in degrees"></div>
+        </div>
+        <div class="screen-section">
+          <div class="screen-section-title"><label class="check-label"><input type="checkbox" id="show-screen" checked>Projection screen</label><button class="text-button" id="autofocus-button">Find focus</button></div>
+          <div class="control-group compact"><label for="screen-distance">Screen distance <output for="screen-distance" id="screen-output">23 cm</output></label><div class="range-row"><input type="range" id="screen-distance" min="2" max="80" step="0.1" value="23"><input type="number" id="screen-number" min="2" max="80" step="0.1" value="23" aria-label="Screen distance in front of the mirror, in centimetres"></div></div>
+          <div class="screen-feedback"><canvas id="screen-preview" width="220" height="120" role="img" aria-label="Preview of the light on the projection screen"></canvas><div><span class="small-label">ON THE SCREEN</span><strong id="screen-status">Move to focus</strong><span id="blur-label">Adjust the screen position</span></div></div>
+        </div>
+        <details class="fine-controls"><summary>Fine-tune the apparatus</summary><div class="control-group compact"><label for="object-height">Object height <output id="height-output" for="object-height">4 cm</output></label><input type="range" id="object-height" min="1" max="6" step="0.5" value="4"></div><div class="control-group compact"><label for="aperture">Mirror aperture <output id="aperture-output" for="aperture">12 cm</output></label><input type="range" id="aperture" min="4" max="12" step="1" value="12"></div></details>
+        <div class="visibility-controls"><label class="check-label"><input type="checkbox" id="show-rays" checked>Light rays</label><label class="check-label"><input type="checkbox" id="show-extensions" checked>Virtual extensions</label></div>
+        <p class="aperture-notice" id="aperture-notice" hidden></p>
+      </aside>
+    </div>
+
+    <section class="notebook-bar" aria-label="Record your observations"><div class="notebook-label"><svg class="icon"><use href="#i-book"/></svg><span>Your lab notebook</span><span class="count-badge" id="observation-count">0</span></div><input type="text" id="observation-note" maxlength="160" placeholder="What did you notice?" aria-label="Optional note for your next observation"><button class="button button-primary" id="record-button"><svg class="icon"><use href="#i-record"/></svg>Record observation</button><button class="button button-outline" id="notebook-button">View notebook</button><button class="button button-quiet" id="export-button" disabled><svg class="icon"><use href="#i-export"/></svg>CSV</button></section>
+
+    <section class="learning-panel" id="panel-explore" role="tabpanel" aria-labelledby="tab-explore" tabindex="0">
+      <div class="panel-intro"><p class="eyebrow">A GOOD PLACE TO START</p><h2>Follow your curiosity.</h2><p>Change one thing at a time. Watch what the image does.</p></div>
+      <div class="explore-prompts"><button class="explore-prompt" data-preset="beyond"><span class="prompt-symbol">↕</span><span><strong>Catch an upside-down image</strong><span>Try a concave mirror. Slide the screen until the light becomes sharp.</span></span></button><button class="explore-prompt" data-preset="inside"><span class="prompt-symbol purple">⊕</span><span><strong>Get a closer look</strong><span>Bring the object inside the focus. Where does its bigger image appear?</span></span></button><button class="explore-prompt" data-preset="rotation"><span class="prompt-symbol mint">∠</span><span><strong>A small turn, a bigger change</strong><span>Pivot a plane mirror and compare its rotation with the reflected ray.</span></span></button></div>
+    </section>
+
+    <section class="learning-panel" id="panel-explain" role="tabpanel" aria-labelledby="tab-explain" tabindex="0" hidden>
+      <div class="panel-intro"><p class="eyebrow" id="explain-level">GRADE 10 · FOUNDATION</p><h2>What the light is telling you.</h2><p id="live-explanation"></p></div>
+      <div class="explanation-grid"><article><h3>Real or virtual?</h3><p>Actual reflected rays meet at a real image, so a screen can capture it. When only their backward extensions meet, the image is virtual. The dashed lines show where the light seems to come from.</p></article><article><h3>The principal rays</h3><p>A ray parallel to the axis reflects through the concave focus, or appears to come from the convex focus. A ray through the pole obeys equal angles. A ray through, or aimed at, the focus reflects parallel to the axis.</p></article><article><h3>Reflection always applies</h3><p>The angle of incidence equals the angle of reflection, both measured from the normal. Turn a plane mirror by α while keeping the incident ray fixed, and the reflected ray turns by 2α.</p></article></div>
+      <div class="advanced-content" id="advanced-explanation" hidden><div><h3>The New Cartesian convention</h3><p>The pole is the origin and incoming light travels along +x. A real object has u &lt; 0. A concave mirror has f &lt; 0; a convex mirror has f &gt; 0. A real image has v &lt; 0 and a virtual image has v &gt; 0.</p><div class="equation">1/v + 1/u = 1/f <span>m = −v/u</span><span>R = 2f</span></div><p class="worked-equation" id="worked-equation"></p><details><summary>Derive the mirror formula</summary><p>For an object tip at (u, h) and a mirror intercept at height y, the paraxial incident slope is (y − h)/(−u). The local spherical normal makes a small angle approximately −y/R with +x. Reflection gives the outgoing direction d = (−1, h/u + y(2/R − 1/u)).</p><p>At an image (v, hᵢ), every outgoing ray must have slope (hᵢ − y)/v. Equating coefficients of y gives 1/v + 1/u = 2/R = 1/f. The remaining terms give hᵢ/h = −v/u. This is the same similar-triangle result expressed with signed slopes. It assumes a small aperture and small ray angles.</p></details></div><div class="graph-card"><h3>A straight line in reciprocal space</h3><svg id="reciprocal-graph" viewBox="0 0 420 260" role="img" aria-label="Graph of reciprocal image distance against reciprocal object distance"></svg><p>1/v versus 1/u · slope −1 · intercept 1/f (cm⁻¹)</p></div></div>
+      <p class="plane-convention" id="plane-convention" hidden>For a tilted plane mirror, the object and image endpoints are reflected exactly across the mirror line. The readout uses perpendicular distances from the object base and its image to the mirror; the image arrow rotates by 2α. These distances differ from their x coordinates.</p>
+    </section>
+
+    <section class="learning-panel" id="panel-investigate" role="tabpanel" aria-labelledby="tab-investigate" tabindex="0" hidden>
+      <div class="panel-intro"><p class="eyebrow" id="investigate-level">GRADE 10 · GUIDED INQUIRY</p><h2>Make a prediction. Then test it.</h2><p>Use “Set up” to prepare each experiment. Adjust the bench and check your result. <span id="task-progress">0 of 6 complete.</span></p></div><div class="task-grid" id="task-list"></div>
+    </section>
+
+    <section class="learning-panel" id="panel-teacher" role="tabpanel" aria-labelledby="tab-teacher" tabindex="0" hidden>
+      <div class="panel-intro"><p class="eyebrow">CLASSROOM TOOLS</p><h2>Let the experiment lead.</h2><p>Load a reference case, ask for a prediction, and reveal the numerical result when your class is ready.</p></div><div class="teacher-toolbar"><label class="check-label"><input type="checkbox" id="hide-answers">Hide calculated answers across every mode</label><button class="button button-outline" id="print-button">Print worksheet</button><button class="button button-outline" id="model-button">Model &amp; assumptions</button></div>
+      <div class="table-scroll"><table class="teacher-table"><caption>Reference cases · f = 10 cm in magnitude; distances use the New Cartesian convention.</caption><thead><tr><th>Mirror / setup</th><th>u (cm)</th><th>v (cm)</th><th>m</th><th>Load</th></tr></thead><tbody id="reference-cases"></tbody></table></div><p class="teacher-note">This is a local classroom presentation control. It is not an access-control system or a secure examination mode. Observations and inquiry progress are stored only in this browser.</p>
+    </section>
+    <footer class="site-footer"><span>The Light Atelier <span class="footer-dot">·</span> A space to experiment.</span><span>Reflection &amp; Mirror Studio <span class="footer-dot">/</span> Grades 10–12</span></footer>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Meet your optical bench.</h2><button class="icon-button" data-close aria-label="Close help"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><ol class="help-steps"><li><strong>Choose a mirror.</strong> Start with concave to make a real image. Compare convex and plane mirrors for virtual images.</li><li><strong>Move the apparatus.</strong> Drag the lime object or the screen along the rail. Every adjustment also has a labeled slider and number field.</li><li><strong>Change your point of view.</strong> Orbit the 3D bench, or switch to the 2D ray diagram. Your experiment stays the same.</li><li><strong>Catch an image.</strong> Move the screen until its preview is sharp. A virtual image can never be projected.</li><li><strong>Keep your discoveries.</strong> Add notes, record observations, and download your notebook as CSV.</li></ol><h3>Keyboard &amp; accessibility</h3><p>Tab moves between controls. Arrow keys adjust sliders and navigate learning tabs. Enter activates a button. All experiments can be completed using the DOM controls without dragging or WebGL. “Fit view” resets the camera. Turn off “Light flow” to stop the moving light markers; reduced-motion preferences are respected.</p><p id="offline-status">All libraries and visual assets are included locally. The website can run on an offline local server.</p></div></dialog>
+  <dialog id="notebook-dialog" aria-labelledby="notebook-title"><div class="dialog-heading"><h2 id="notebook-title">Your lab notebook</h2><button class="icon-button" data-close aria-label="Close notebook"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><p class="dialog-intro">Saved in this browser. Export your observations to keep a copy.</p><div class="table-scroll" id="notebook-table"></div><div class="dialog-actions"><button class="button button-outline" id="clear-notebook">Clear notebook</button><button class="button button-primary" id="notebook-export">Download CSV</button></div><p id="clear-confirm" hidden>Clear all saved observations? <button class="text-button" id="confirm-clear">Yes, clear observations</button> <button class="text-button" id="cancel-clear">Keep them</button></p></div></dialog>
+  <dialog id="model-dialog" aria-labelledby="model-title"><div class="dialog-heading"><h2 id="model-title">The model behind the light</h2><button class="icon-button" data-close aria-label="Close model information"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><p>One optical element, homogeneous air, an on-axis upright object, and centimetre units. The mirror pole is (0, 0), and incident light travels towards +x.</p><p>Concave and convex mirrors use the first-order paraxial mirror formula, with a finite circular aperture. The visible curvature is schematic. Large heights and apertures exaggerate the drawing; this model does not simulate spherical aberration, diffraction, surface roughness, or photometric brightness.</p><p>Plane mirrors use exact vector reflection, including when pivoted. Solid lines represent actual light and dashed lines represent virtual backward extensions. Moving light markers show direction; their speed does not represent the speed of light.</p><p>The screen preview uses geometrical defocus: blur diameter = aperture × |1 − screen distance / real image distance|. Only real images can focus on the screen. The screen spans ±7 cm in image height. Distances outside the bench range can be calculated but cannot be captured by its screen.</p><p>Grade 10 presents distance magnitudes and qualitative image properties. Grade 12 adds signed distances, equations, a derivation, and the reciprocal graph. Complete assumptions and verification notes are included in <a href="./docs/MODEL_CARD.md" target="_blank" rel="noopener">the model card</a>.</p></div></dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-heading"><h2 id="share-title">Share this setup</h2><button class="icon-button" data-close aria-label="Close sharing"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><label for="share-url">Copy this link to open the same apparatus settings.</label><input type="text" id="share-url" readonly><p>Notebook entries, personal notes, teacher concealment, and completed tasks are not included.</p><button class="button button-primary" id="copy-share">Copy link</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">JavaScript is required for this interactive laboratory. Enable JavaScript, then reload this page.</div></noscript>
+</body>
+</html>
